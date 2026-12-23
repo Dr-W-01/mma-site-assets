@@ -1,2 +1,3 @@
-# mma-site-assets
-Hosted files loaded by the Modern Math Academy Thinkific site footer.
+# Modern Math Academy site assets
+
+Hosted files loaded by the Thinkific Site Footer Code on courses.modernmathacademy.com.
