@@ -24,11 +24,11 @@ function mount(card){
  function off(){el.classList.remove('mma-th-on');}
  card.addEventListener('mouseenter',function(){if(!(touch&&touch.matches))on();});
  card.addEventListener('mouseleave',off);
- card.addEventListener('focus',function(){if(card.matches(':focus-visible'))on();});
- card.addEventListener('blur',off);
+ card.addEventListener('focusin',function(e){if(e.target&&e.target.matches&&e.target.matches(':focus-visible'))on();});
+ card.addEventListener('focusout',function(e){if(!card.contains(e.relatedTarget))off();});
  if(touch&&touch.matches&&io)io.observe(el);
 }
-function scan(){if(reduce&&reduce.matches)return;var c=document.querySelectorAll('a.card');for(var i=0;i<c.length;i++)mount(c[i]);}
+function scan(){if(reduce&&reduce.matches)return;var c=document.querySelectorAll('.card');for(var i=0;i<c.length;i++)mount(c[i]);}
 function start(){scan();if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,150);}).observe(document.body,{childList:true,subtree:true});}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
