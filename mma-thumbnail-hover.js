@@ -32,3 +32,5 @@ function scan(){if(reduce&&reduce.matches)return;var c=document.querySelectorAll
 function start(){scan();if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,150);}).observe(document.body,{childList:true,subtree:true});}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+(function(){function addStore(){var u=document.querySelector('footer ul.footer__nav-site');if(!u||u.querySelector('a[href="https://modernmathacademy.printful.me"]'))return;var li=document.createElement('li');li.className='footer__nav-item';var a=document.createElement('a');a.href='https://modernmathacademy.printful.me';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Merch Store';li.appendChild(a);u.appendChild(li);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addStore);else addStore();})();
