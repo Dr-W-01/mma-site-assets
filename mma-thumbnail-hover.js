@@ -83,12 +83,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     'body.mma-free-page .mma-free-hero .section__heading{text-align:left;}',
     'body.mma-free-page .mma-free-hero .section__subheading{text-align:left;}',
     'body.mma-free-page main.collections h2.collections__heading[data-mma-free-hidden]{display:none!important;}',
-    'body.mma-free-page .mma-free-quote{max-width:52rem;margin:0 auto;padding:2.75rem 1.25rem 2.25rem;text-align:center;}',
-    'body.mma-free-page .mma-free-quote__text{margin:0;font-family:"Libre Baskerville",Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(2.15rem,3.4vw,3.05rem);line-height:1.3;color:#2D2926;letter-spacing:-0.01em;}',
-    'body.mma-free-page .mma-free-quote__text em{font-style:italic;font-weight:700;color:#9A6E1C;}',
-    'body.mma-free-page .mma-free-quote__by{margin:.85rem 0 0;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:.95rem;line-height:1.5;color:#2D2926;}',
+    'body.mma-free-page .mma-free-quote{max-width:none!important;width:100%;margin:0 0 2.5rem!important;padding:3.25rem max(1.25rem,calc((100% - 52rem)/2)) 2.75rem;text-align:center;background:#23211F;box-sizing:border-box;}',
+    'body.mma-free-page .mma-free-quote__text{margin:0;font-family:"Libre Baskerville",Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(2.15rem,3.4vw,3.05rem);line-height:1.3;color:#F5EFE2;letter-spacing:-0.01em;}',
+    'body.mma-free-page .mma-free-quote__text em{font-style:italic;font-weight:700;color:#C5963B;}',
+    'body.mma-free-page .mma-free-quote__by{margin:.85rem 0 0;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:.95rem;line-height:1.5;color:#E1D0A9;}',
     'body.mma-free-page main.collections p.mma-collection-desc{max-width:46rem;margin:0 auto 2rem;text-align:center;line-height:1.65;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:1.0625rem;color:#2D2926;}',
-    '@media(max-width:767px){body.mma-free-page .mma-free-quote{padding:2rem 1rem 1.5rem;}body.mma-free-page main.collections p.mma-collection-desc{font-size:1rem;margin-bottom:1.5rem;}}'
+    '@media(max-width:767px){body.mma-free-page .mma-free-quote{padding:2.25rem 1.25rem 2rem;}body.mma-free-page main.collections p.mma-collection-desc{font-size:1rem;margin-bottom:1.5rem;}}'
   ].join('');
   function addCss(){
     if(document.getElementById('mma-free-polish-css'))return;
