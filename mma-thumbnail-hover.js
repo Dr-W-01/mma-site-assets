@@ -69,4 +69,86 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountFreeCalcHero);
 })();
 
-(function(){function mmaFreeHead(){if(location.pathname.replace(/\/$/,'')!=='/collections/free')return;var h=document.querySelector('main.collections h2.collections__heading');if(!h||h.getAttribute('data-mma'))return;h.setAttribute('data-mma','1');h.textContent='Free';var p=document.createElement('p');p.className='mma-collection-desc';p.textContent='Everything at Modern Math Academy you can use with a free account. Begin with the Free Calculus Worksheets: limits, derivatives, and integrals, each set with final answers and one fully worked solution. New free worksheets and tools will appear here as they are ready.';p.style.cssText='max-width:46rem;margin:0.5rem auto 2rem;text-align:center;line-height:1.6';h.parentNode.insertBefore(p,h.nextSibling);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mmaFreeHead);else mmaFreeHead();})();
+(function(){
+  'use strict';
+  if(window.__mmaFreePolish)return;window.__mmaFreePolish=1;
+  var path=location.pathname.replace(/\/+$/,'');
+  if(path!=='/collections/free')return;
+  var DESC='Everything at Modern Math Academy you can use with a free account. Begin with the Free Calculus Worksheets: limits, derivatives, and integrals, each set with final answers and one fully worked solution. New free worksheets and tools will appear here as they are ready.';
+  var css=[
+    'body.mma-free-page main.collections{padding-top:0!important;}',
+    'body.mma-free-page .mma-free-hero{background-color:#E7DFCE!important;background-image:none!important;position:relative!important;overflow:hidden!important;}',
+    'body.mma-free-page .mma-free-hero .banner__container,body.mma-free-page .mma-free-hero .banner__wrapper{position:relative!important;z-index:2!important;}',
+    'body.mma-free-page .mma-free-hero .section__heading,body.mma-free-page .mma-free-hero .section__subheading{color:#2D2926!important;}',
+    'body.mma-free-page .mma-free-hero .section__heading{text-align:left;}',
+    'body.mma-free-page .mma-free-hero .section__subheading{text-align:left;}',
+    'body.mma-free-page main.collections h2.collections__heading[data-mma-free-hidden]{display:none!important;}',
+    'body.mma-free-page .mma-free-quote{max-width:52rem;margin:0 auto;padding:2.75rem 1.25rem 2.25rem;text-align:center;}',
+    'body.mma-free-page .mma-free-quote__text{margin:0;font-family:"Libre Baskerville",Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(2.15rem,3.4vw,3.05rem);line-height:1.3;color:#2D2926;letter-spacing:-0.01em;}',
+    'body.mma-free-page .mma-free-quote__text em{font-style:italic;font-weight:700;color:#9A6E1C;}',
+    'body.mma-free-page .mma-free-quote__by{margin:.85rem 0 0;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:.95rem;line-height:1.5;color:#2D2926;}',
+    'body.mma-free-page main.collections p.mma-collection-desc{max-width:46rem;margin:0 auto 2rem;text-align:center;line-height:1.65;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:1.0625rem;color:#2D2926;}',
+    '@media(max-width:767px){body.mma-free-page .mma-free-quote{padding:2rem 1rem 1.5rem;}body.mma-free-page main.collections p.mma-collection-desc{font-size:1rem;margin-bottom:1.5rem;}}'
+  ].join('');
+  function addCss(){
+    if(document.getElementById('mma-free-polish-css'))return;
+    var st=document.createElement('style');
+    st.id='mma-free-polish-css';
+    st.textContent=css;
+    (document.head||document.documentElement).appendChild(st);
+  }
+  function calculusMarkup(){
+    var src=document.getElementById('mma-hero-anim-js');
+    if(!src)return null;
+    var t=src.textContent||'';
+    var m=t.match(/"calculus":("(?:\\.|[^"\\])*")/);
+    if(!m)return null;
+    try{return JSON.parse(m[1]);}catch(e){return null;}
+  }
+  function mountHero(main){
+    if(main.querySelector('.mma-free-hero'))return;
+    var sec=document.createElement('section');
+    sec.className='banner section-background section__content-alignment--left mma-free-hero';
+    sec.setAttribute('data-section-uid','mma-free-hero');
+    sec.setAttribute('aria-labelledby','mma-free-hero-heading');
+    sec.innerHTML='<div class="banner__container banner__container--medium"><div class="banner__wrapper"><article class="section__content"><header class="section__headings"><h1 class="section__heading" id="mma-free-hero-heading">Free Resources</h1><p class="section__subheading">Worksheets and tools you can use with a free account. Each set gives final answers to check yourself and one fully worked solution.</p></header></article></div></div>';
+    var calc=calculusMarkup();
+    if(calc){
+      var cid='gd_mma_free_hero';
+      sec.classList.add('mma-has-anim');
+      sec.insertAdjacentHTML('beforeend','<svg class="mma-anim-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-242 -242 484 484" aria-hidden="true" focusable="false"><defs><clipPath id="'+cid+'"><circle cx="0" cy="0" r="172"/></clipPath></defs>'+calc.replace(/url\(#groundDisc\)/g,'url(#'+cid+')')+'</svg>');
+    }
+    main.insertBefore(sec,main.firstChild);
+    if(!main.querySelector('.mma-free-quote')){
+      var q=document.createElement('figure');
+      q.className='mma-free-quote';
+      q.style.cssText='margin-left:auto;margin-right:auto;';
+      q.innerHTML='<blockquote class="mma-free-quote__text">\u201cThe only way to learn mathematics is to <em>do</em> mathematics.\u201d</blockquote><p class="mma-free-quote__by">Paul Halmos</p>';
+      sec.parentNode.insertBefore(q,sec.nextSibling);
+    }
+  }
+  function placeDesc(main){
+    var cards=main.querySelector('.collections__product-cards');
+    var p=main.querySelector('p.mma-collection-desc');
+    if(!p){
+      p=document.createElement('p');
+      p.className='mma-collection-desc';
+      p.textContent=DESC;
+    }
+    p.removeAttribute('style');
+    if(cards&&cards.parentNode){
+      if(p.nextSibling!==cards||p.parentNode!==cards.parentNode)cards.parentNode.insertBefore(p,cards);
+    }
+  }
+  function run(){
+    var main=document.querySelector('main.collections');
+    if(!main)return;
+    document.body.classList.add('mma-free-page');
+    addCss();
+    var h=main.querySelector('h2.collections__heading');
+    if(h){h.setAttribute('data-mma','1');h.setAttribute('data-mma-free-hidden','1');}
+    mountHero(main);
+    placeDesc(main);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
