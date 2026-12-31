@@ -152,3 +152,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+
+(function(){
+  if(window.__mmaDoorHeadingFix)return;window.__mmaDoorHeadingFix=1;
+  if(document.getElementById('mma-door-heading-css'))return;
+  var st=document.createElement('style');
+  st.id='mma-door-heading-css';
+  st.textContent='main.home section[data-section-uid="LrhiZ9wAs"] > .text-image__container > .section__content > .section__headings,main.home section[data-section-uid="09XxcX36e"] > .text-image__container > .section__content > .section__headings{align-items:center!important;}main.home section[data-section-uid="LrhiZ9wAs"] > .text-image__container > .section__content > .section__headings > .section__heading,main.home section[data-section-uid="09XxcX36e"] > .text-image__container > .section__content > .section__headings > .section__heading{width:auto!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;text-align:center!important;}';
+  (document.head||document.documentElement).appendChild(st);
+})();
